@@ -3,7 +3,7 @@
  * Takes the same screenshots as docs/screens/ so they can be compared side by side.
  *   node tools/shots.mjs [url] [outDir]
  * Default url http://localhost:4321, outDir ./shots
- * Only the still states for now. Later phases add the moving states (hero 2 and 3, jar stages).
+ * Hero states 1 to 3 and the still sections. Later phases add jar stages and forest bloom.
  */
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
@@ -16,6 +16,8 @@ mkdirSync(out, { recursive: true });
 // name -> where to scroll: element id/selector, plus an offset in px (or a function of the page)
 const SHOTS = [
   ['01-hero-eat-well', () => 0],
+  ['02-hero-feel-light', () => 0.45 * (top('#care') - innerHeight)],
+  ['03-hero-stay-strong', () => 0.8 * (top('#care') - innerHeight)],
   ['04-jar-1-assess', () => top('#care') + innerHeight * 0.3],
   ['08-services-1', () => top('.b.p0')],
   ['09-services-2', () => top('.b.p1')],
@@ -38,7 +40,7 @@ for (const [kind, viewport, scale] of [['desktop', { width: 1440, height: 900 },
   await page.evaluate(() => document.fonts.ready);
   for (const [name, fn] of SHOTS) {
     await page.evaluate(`(() => { const top = (s) => document.querySelector(s).getBoundingClientRect().top + scrollY; document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, (${fn})()); })()`);
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1600);
     await page.screenshot({ path: join(out, `${kind}-${name}.png`) });
   }
   const sideways = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
