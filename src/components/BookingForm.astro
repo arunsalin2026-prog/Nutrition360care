@@ -1,6 +1,14 @@
 ---
 import { en } from '../content/en';
+import { site, digits } from '../config/site';
 const t = en.booking;
+// Text and contact links for the form script (so the script itself stays small).
+const formText = JSON.stringify({
+  errors: t.errors, sending: t.sending, submit: t.submit, thanks: t.thanks, whatsapp: t.whatsapp,
+  failed: t.failed, tooMany: t.tooMany, call: t.failedCall, message: t.failedWhatsapp,
+  tel: site.phone ? `tel:+${digits(site.phone)}` : null,
+  wa: site.whatsapp ? `https://wa.me/${digits(site.whatsapp)}` : null,
+});
 const goals = [...en.services.items.map((s) => s.formValue), t.goalOther];
 const plans = [t.planDefault, ...en.plans.items.map((p) => p.formValue)];
 ---
@@ -8,7 +16,7 @@ const plans = [t.planDefault, ...en.plans.items.map((p) => p.formValue)];
   <h2>{t.heading}</h2><p>{t.intro}</p>
   <!-- Without JavaScript this posts straight to the server, with the browser's own checks.
        The form script turns those off and shows its own messages instead. -->
-  <form id="f" method="post" action="/api/book">
+  <form id="f" method="post" action="/api/book" data-text={formText}>
     <label for="name">{t.name}<input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err"></span></label>
     <label for="phone">{t.phone}<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phone-err"><span class="err" id="phone-err"></span></label>
     <label for="goal">{t.goal}<select id="goal" name="goal">{goals.map((g) => <option>{g}</option>)}</select></label>
@@ -20,7 +28,7 @@ const plans = [t.planDefault, ...en.plans.items.map((p) => p.formValue)];
     <!-- Spam trap: people never see or fill this. -->
     <div class="trap" aria-hidden="true"><label for="website">{t.trap}<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
     <input type="hidden" name="t" id="ft" value="">
-    <button class="btn wd" type="submit">{t.submit}</button><div id="msg" class="wd" role="status"></div>
+    <button class="btn wd" type="submit">{t.submit}</button><div id="msg" class="wd" role="status" tabindex="-1"></div>
   </form>
 </div>
 
@@ -33,6 +41,9 @@ input:not([type=radio],[type=checkbox]),select{font:16px var(--f-sans);width:100
 fieldset{border:0;margin:0;padding:0}legend{padding:0}.opts{display:flex;flex-wrap:wrap;gap:0 22px}
 .opts label,.ok{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--gold);margin:0}
 .book form .btn{background:var(--gold);color:var(--on-gold)}#msg{padding:14px 16px;border-radius:12px;background:#1B3466;font-weight:600}
+#msg:focus{outline:none}#msg.bad{background:#3A1D2A}
+#msg .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#msg .btn{min-height:46px;padding:0 20px;font-size:15px}.book form #msg .btn.alt{background:none;color:inherit}
+.book form .btn[disabled]{opacity:.7;cursor:progress;transform:none}
 .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:820px){.book .c{width:100%}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
