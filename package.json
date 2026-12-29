@@ -1,0 +1,29 @@
+{
+  "name": "nutrition360care",
+  "version": "1.0.0",
+  "description": "Nutrition 360 Care website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:production": "STRICT_DETAILS=1 astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "assets": "node tools/make-assets.mjs",
+    "test": "playwright test"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/vercel": "^12.0.3",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "typescript": "^6.0.3"
+  },
+  "private": true
+}
