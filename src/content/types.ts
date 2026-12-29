@@ -112,7 +112,14 @@ export interface Content {
     failed: string;
     failedCall: string;
     failedWhatsapp: string;
+    tooMany: string;
     trap: string;
+    /** Message typed for the visitor in WhatsApp after sending. {name} {phone} {goal} {plan} {mode} are filled in. */
+    whatsappText: string;
+    /** Shown on the small page the server returns when JavaScript is off. */
+    page: { thanksTitle: string; failedTitle: string; fixTitle: string; back: string };
+    /** Email to the owner. */
+    email: { subject: string; intro: string; footer: string };
   };
   footer: {
     brandLine: string;

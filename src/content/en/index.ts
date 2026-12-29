@@ -117,7 +117,20 @@ export const en: Content = {
     failed: 'Sorry, your enquiry was not sent. Your details are still in the form. Please try again, or contact us directly.',
     failedCall: 'Call us',
     failedWhatsapp: 'Message on WhatsApp',
+    tooMany: 'Too many tries in a short time. Please wait a few minutes, or contact us directly.',
     trap: 'Leave this empty',
+    whatsappText: 'Hello, I just sent a booking request on your website.\nName: {name}\nPhone: {phone}\nHelp with: {goal}\nPlan: {plan}\nTalk by: {mode}',
+    page: {
+      thanksTitle: 'Thank you',
+      failedTitle: 'Not sent',
+      fixTitle: 'Please check the form',
+      back: 'Back to the website',
+    },
+    email: {
+      subject: 'New booking request from {name}',
+      intro: 'A new booking request came in through the website.',
+      footer: 'Reply by calling or messaging this person. This enquiry is not stored anywhere else.',
+    },
   },
   footer: {
     brandLine: 'Good nutrition, healthier tomorrow. Kerala, India, and online.',
