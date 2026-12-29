@@ -61,6 +61,30 @@ The requirements PDF lists two sections that are **not** in the approved design:
 
 They were left out because the six jar stages and the service bands already cover them. The booking steps are explained instead in the new FAQ answer "What happens after I book?". **Please confirm this with the client.**
 
+## Booking email
+
+The form sends one email to the owner through **[Resend](https://resend.com)**, a well-known email API. It's simple, has a free tier (100 emails a day, 3,000 a month), and the key stays on the server. Nothing is stored in a database, and names and numbers are never written to logs.
+
+| Where | What happens |
+|---|---|
+| Your computer, no key | Each enquiry is written to `.mail/` (not committed). Nothing leaves the computer. |
+| Your computer or Vercel, with `RESEND_API_KEY` | Real email through Resend. |
+| Vercel, no key | The visitor is told it was not sent and offered phone or WhatsApp. |
+
+Settings are in `.env` (copy `.env.example`), or on Vercel under *Settings, Environment Variables*:
+`RESEND_API_KEY`, `BOOKING_TO`, `BOOKING_FROM`, `BOOK_RATE_MAX`.
+
+**Test mode:** leave `BOOKING_FROM` empty. Resend then sends from `onboarding@resend.dev`, and only to the email address of your own Resend account.
+**Live:** verify your domain in Resend, then set `BOOKING_FROM` to an address on it.
+
+**Spam protection:** a hidden trap field, a minimum fill time of 3 seconds, 5 tries per IP in 10 minutes inside the function, and the Vercel Firewall rule (see Deploy). No CAPTCHA.
+
+**After sending:** "Thank you. We will call or message you to fix a time." and **Continue on WhatsApp**, which opens `wa.me` with the details already typed. This button appears once `whatsapp` is set in `site.ts`. It needs no paid WhatsApp API.
+
+**Without JavaScript** the form still posts, and the server answers with a small page.
+
+The code: `src/pages/api/book.ts` (the function), `src/lib/booking.ts` (rules shared by the browser and the server), `src/lib/mailer.ts`, `src/lib/rate-limit.ts`, `src/scripts/form.ts`.
+
 ## Rebuild images
 
 Every image, frame, video and font is made by `tools/make-assets.mjs` (uses `sharp` and `ffmpeg`). The results are in `public/media/` and are committed. You only need to run it after changing a source or a setting.
@@ -86,11 +110,12 @@ Every file name has a hash in it, so the files can be cached for a year (`vercel
 
 ## Deploy (Vercel)
 
-*Set up in Phase 5 and 7. The owner creates the accounts.*
+*Set up in Phase 7. The owner creates the accounts.*
 
-- The site is static. Only `src/pages/api/book.ts` (Phase 5) runs as a function (`export const prerender = false`).
+- The site is static. Only `src/pages/api/book.ts` runs as a function (`export const prerender = false`).
 - Only two places are specific to Vercel: the adapter line in `astro.config.ts`, and the cache headers in `vercel.json`. To move host, swap the adapter (for example `@astrojs/netlify` or `@astrojs/node`) and copy the headers rule.
-- **Rate limit per IP for the form:** a Vercel Firewall (WAF) rule on the path `/api/book`, made in the Vercel dashboard. It needs no code. The Hobby plan allows 1 rate-limit rule and includes 1,000,000 allowed requests. On Pro the requests are billed by usage, by region. The function will also have its own small limit in code (Phase 5), so it stays protected on another host.
+- **Rate limit per IP for the form:** in the Vercel dashboard, *Project, Firewall, Configure, New Rule*: If *Request Path* equals `/api/book`, then *Rate Limit*, Fixed Window, 60 s, 10 requests, key IP, action 429. Save, then Publish.
+- **About the limit:** a Vercel Firewall (WAF) rule on the path `/api/book`, made in the Vercel dashboard. It needs no code. The Hobby plan allows 1 rate-limit rule and includes 1,000,000 allowed requests. On Pro the requests are billed by usage, by region. The function also has its own small limit in code, so it stays protected on another host.
 - **Before launch: move to the Vercel Pro plan.** This is a commercial site. Pro costs $20 a month, with $20 of usage included (Vercel pricing, December 2026).
 
 ## Before launch, remember
