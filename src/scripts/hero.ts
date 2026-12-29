@@ -145,6 +145,9 @@ export function initHero() {
     }, 3600);
   }
 
+  // Pause the idle float while the hero is off screen.
+  new IntersectionObserver((e) => hero.classList.toggle('away', !e.some((x) => x.isIntersecting))).observe(hero);
+
   // The other two pairs load once the page is ready.
   const loadRest = () => bowls.forEach((b) => {
     if (b.dataset.srcset) { b.srcset = b.dataset.srcset; delete b.dataset.srcset; }

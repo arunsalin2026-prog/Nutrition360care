@@ -16,8 +16,9 @@ const scrollHero = (page: Page, share: number) =>
     document.documentElement.style.scrollBehavior = 'auto';
     scrollTo(0, Math.max(8, s * (h.offsetHeight - innerHeight)));
   }, share);
+/** No change in progress. (The endless idle float is a CSS animation and does not count.) */
 const settled = (page: Page) =>
-  page.waitForFunction(() => [...document.querySelectorAll('.prods .bowl, #bgB, #w1 span, #w2 span')].every((e) => e.getAnimations().length === 0), null, { timeout: 5000 });
+  page.waitForFunction(() => [...document.querySelectorAll('.prods .bowl, #bgB, #w1 span, #w2 span')].every((e) => e.getAnimations().every((a) => a instanceof CSSAnimation)), null, { timeout: 5000 });
 
 test('bowls glide in on load, then exactly two are visible', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -64,6 +65,18 @@ test('after fast scrolling down and up, exactly two bowls are visible when still
   expect(await visibleBowls(page)).toHaveLength(2);
 });
 
+test('the bowls float softly when still, and the float pauses off screen', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await settled(page);
+  const pos = () => page.locator('.prods .big.on').evaluate((b) => getComputedStyle(b).translate);
+  const a = await pos();
+  await page.waitForTimeout(1500);
+  expect(await pos()).not.toBe(a);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.getElementById('plans')!.offsetTop); });
+  await expect(page.locator('#hero')).toHaveClass(/away/);
+  await expect.poll(() => page.locator('.prods .big.on').evaluate((b) => b.getAnimations().every((x) => x.playState === 'paused'))).toBe(true);
+});
+
 test('the header text follows the hero colour', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await scrollHero(page, 0.45);
@@ -77,6 +90,7 @@ test.describe('reduced motion', () => {
   test('no autoplay, no glide, states still follow scroll', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(await visibleBowls(page)).toHaveLength(2);
+    expect(await page.locator('.prods .big.on').evaluate((b) => b.getAnimations().length)).toBe(0); // no float
     await page.waitForTimeout(4000);
     expect(await state(page)).toBe('0');
     await scrollHero(page, 0.8);
