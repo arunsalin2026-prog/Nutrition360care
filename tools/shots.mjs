@@ -29,7 +29,10 @@ const SHOTS = [
   ['11-plans', () => top('#plans')],
   ['12-greenhouse-questions', () => top('#questions')],
   ['13-greenhouse-dietitian', () => top('.gh .dt') - 120],
+  // forest: share of the bloom scene, read from the approved screenshots
   ['14-forest-start', () => top('.bl')],
+  ['15-forest-half', () => bloomAt(0.5)],
+  ['16-forest-bloom', () => bloomAt(1)],
   ['17-booking', () => top('#book')],
   ['18-footer', () => document.documentElement.scrollHeight],
 ];
@@ -43,7 +46,7 @@ for (const [kind, viewport, scale] of [['desktop', { width: 1440, height: 900 },
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   for (const [name, fn] of SHOTS) {
-    await page.evaluate(`(() => { const top = (s) => document.querySelector(s).getBoundingClientRect().top + scrollY; const jarAt = (P) => { const c = document.querySelector('#care'); return c.offsetTop + P / 5.999 * (c.offsetHeight - innerHeight); }; document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, (${fn})()); })()`);
+    await page.evaluate(`(() => { const top = (s) => document.querySelector(s).getBoundingClientRect().top + scrollY; const bloomAt = (q) => { const b = document.querySelector('.bl'); return top('.bl') - innerHeight * 0.35 + q * (b.offsetHeight - innerHeight * 0.75); }; const jarAt = (P) => { const c = document.querySelector('#care'); return c.offsetTop + P / 5.999 * (c.offsetHeight - innerHeight); }; document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, (${fn})()); })()`);
     await page.waitForTimeout(1600);
     await page.screenshot({ path: join(out, `${kind}-${name}.png`) });
   }
