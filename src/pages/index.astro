@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import CareJar from '../components/CareJar.astro';
+import Services from '../components/Services.astro';
+import Plans from '../components/Plans.astro';
+import Greenhouse from '../components/Greenhouse.astro';
+import Forest from '../components/Forest.astro';
+import CallBar from '../components/CallBar.astro';
+---
+<Base preloadBowls>
+  <Header />
+  <main id="top">
+    <span id="main"></span>
+    <Hero />
+    <CareJar />
+    <Services />
+    <Plans />
+    <Greenhouse />
+    <Forest />
+  </main>
+  <CallBar />
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>

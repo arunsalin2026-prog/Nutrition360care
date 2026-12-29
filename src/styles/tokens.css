@@ -1,0 +1,31 @@
+/* One fixed palette. It does not follow the device's dark mode: the page itself goes from day to night. */
+:root {
+  --berry: #BC4A70;
+  --peach: #E8A07A;
+  --violet: #8369B6;
+  --on-peach: #43200F;
+
+  --wall: #EAD0D4;
+  --ink: #3B2530;
+  --soft: #6E5060;
+  --accent: #B23A62;
+
+  --mist: #EAF3F0;
+  --gh-ink: #15332F;
+  --gh-soft: #3B5A55;
+
+  --night: #060D1E;
+  --panel: rgba(9, 18, 40, .78);
+  --field: #0C1833;
+  --field-line: #4A5F8E;
+  --night-text: #F1F5FD;
+  --night-soft: #C3CFE6;
+  --error: #FF9A8F;
+
+  --gold: #F0B64B;
+  --on-gold: #1B1204;
+
+  --f-giant: "League Gothic", "Arial Narrow", sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-sans: Manrope, system-ui, sans-serif;
+}

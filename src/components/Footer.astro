@@ -1,0 +1,51 @@
+---
+import { en } from '../content/en';
+import { site, strict, digits } from '../config/site';
+const t = en.footer;
+const dev = !strict();
+const L = t.labels;
+const contact = [
+  site.phone && { label: L.phone, text: site.phone, href: `tel:+${digits(site.phone)}` },
+  site.whatsapp && { label: L.whatsapp, text: site.whatsapp, href: `https://wa.me/${digits(site.whatsapp)}` },
+  site.email && { label: L.email, text: site.email, href: `mailto:${site.email}` },
+  site.hours && { label: L.hours, text: site.hours },
+  site.address && { label: L.address, text: site.address },
+  site.mapUrl && { label: '', text: L.map, href: site.mapUrl },
+].filter(Boolean) as { label: string; text: string; href?: string }[];
+const social = [
+  site.instagram && { text: L.instagram, href: site.instagram },
+  site.facebook && { text: L.facebook, href: site.facebook },
+  site.youtube && { text: L.youtube, href: site.youtube },
+].filter(Boolean) as { text: string; href: string }[];
+// On previews, say what is still missing. The sentence matches the approved design when nothing is filled in.
+const missingContact = [!site.phone && L.phone, !site.whatsapp && L.whatsapp, !site.email && 'email', !site.hours && 'hours'].filter(Boolean) as string[];
+const missingSocial = [!site.instagram && L.instagram, !site.facebook && L.facebook, !site.youtube && L.youtube].filter(Boolean) as string[];
+const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+const contactNote = !dev || !missingContact.length ? '' :
+  missingContact.length === 4 ? t.contactMissing : `${list(missingContact)} to be added.`.replace(/^./, (c) => c.toUpperCase());
+const socialNote = !dev || !missingSocial.length ? '' :
+  missingSocial.length === 3 ? t.followMissing : `${list(missingSocial)} ${missingSocial.length > 1 ? 'links' : 'link'} to be added.`;
+---
+<footer>
+  <div><b>{site.name}</b>{t.brandLine}</div>
+  {(contact.length > 0 || contactNote) && (
+    <div><b>{t.contact}</b>
+      {contact.map((c) => <span class="ln">{c.label && <>{c.label}: </>}{c.href ? <a href={c.href}>{c.text}</a> : c.text}</span>)}
+      {contactNote}
+    </div>
+  )}
+  {(social.length > 0 || socialNote) && (
+    <div><b>{t.follow}</b>
+      {social.map((s) => <span class="ln"><a href={s.href} rel="noopener">{s.text}</a></span>)}
+      {socialNote}
+    </div>
+  )}
+  <div class="wd">{t.disclaimer}</div>
+</footer>
+
+<style is:global>
+.night footer{background:rgba(3,7,14,.88);box-shadow:0 0 0 100vmax rgba(3,7,14,.88);clip-path:inset(0 -100vmax);padding-block:40px 48px}
+footer{position:relative;margin-top:90px;padding-top:34px;border-top:1px solid rgba(150,180,240,.25);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:28px;font-size:15px;color:var(--night-soft)}footer b{display:block;color:#fff;margin-bottom:4px}footer .wd{grid-column:1/-1}
+footer .ln{display:block}footer a{text-underline-offset:4px;display:inline-block;padding-block:6px}
+@media(max-width:820px){footer{grid-template-columns:minmax(0,1fr)}}
+</style>

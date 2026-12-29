@@ -1,0 +1,46 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import assets from '../generated/assets.json';
+import { site } from '../config/site';
+import { en } from '../content/en';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Extra preloads for this page (the hero bowls on the home page). */
+  preloadBowls?: boolean;
+}
+const { title = en.meta.title, description = en.meta.description, preloadBowls = false } = Astro.props;
+const t = en;
+const srcset = (l: { w: number; src: string }[]) => l.map((x) => `${x.src} ${x.w}w`).join(', ');
+const fontCss = `
+@font-face{font-family:"League Gothic";src:url(${assets.fonts.leagueGothic}) format("woff2");font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(${assets.fonts.instrumentSerif}) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(${assets.fonts.manrope}) format("woff2");font-weight:200 800;font-display:swap}`;
+const canonical = site.domain ? new URL(Astro.url.pathname, site.domain).href : null;
+---
+<!doctype html>
+<html lang={t.lang} class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {canonical && <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content="#BC4A70">
+  <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+  <link rel="preload" href={assets.fonts.leagueGothic} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={assets.fonts.instrumentSerif} as="font" type="font/woff2" crossorigin>
+  {preloadBowls && (
+    <>
+      <link rel="preload" as="image" imagesrcset={srcset(assets.bowls['big-0'])} imagesizes="(max-width: 820px) 50vw, 38vw" fetchpriority="high">
+      <link rel="preload" as="image" imagesrcset={srcset(assets.bowls['small-0'])} imagesizes="(max-width: 820px) 40vw, 30vw">
+    </>
+  )}
+  <style set:html={fontCss}></style>
+</head>
+<body>
+  <slot />
+</body>
+</html>

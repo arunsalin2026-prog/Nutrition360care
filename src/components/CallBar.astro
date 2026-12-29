@@ -1,0 +1,24 @@
+---
+/** Phones only: Call, WhatsApp and Book. Shown only when a number exists. Hidden while the form is on screen. */
+import { en } from '../content/en';
+import { site, digits } from '../config/site';
+const t = en.callBar;
+const show = Boolean(site.phone || site.whatsapp);
+---
+{show && (
+  <nav class="callbar" id="callbar" aria-label="Quick contact">
+    {site.phone && <a href={`tel:+${digits(site.phone)}`}>{t.call}</a>}
+    {site.whatsapp && <a href={`https://wa.me/${digits(site.whatsapp)}`} rel="noopener">{t.whatsapp}</a>}
+    <a href="#book" class="go">{t.book}</a>
+  </nav>
+)}
+
+<style is:global>
+.callbar{display:none}
+@media(max-width:820px){
+  .callbar{position:fixed;z-index:19;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:99px;background:rgba(27,18,24,.9);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);transition:transform .35s,opacity .35s}
+  .callbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;color:#fff;font-weight:600;text-decoration:none}
+  .callbar a.go{background:var(--gold);color:var(--on-gold)}
+  .callbar.away{transform:translateY(140%);opacity:0;pointer-events:none}
+}
+</style>

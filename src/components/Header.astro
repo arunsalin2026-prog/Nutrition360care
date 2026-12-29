@@ -1,0 +1,50 @@
+---
+import { en } from '../content/en';
+const t = en.nav;
+---
+<a class="skip" href="#main">Skip to content</a>
+<header id="hd" class="clear">
+  <div class="in">
+    <a class="logo" href="#top" aria-label={t.home}>
+      <svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M11.8 24V13h2.4v11z"/><path d="M13 14C13 7 8 4 2 4c0 7 4 10 11 10Z"/><path d="M13 11c0-6 4-9 11-9 0 7-5 9-11 9Z" opacity=".75"/></svg>
+      <span>Nutrition 360 Care</span>
+    </a>
+    <nav class="main" aria-label={t.label}>
+      {t.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <details class="menu" id="menu">
+      <summary aria-label={t.menu} data-open={t.close} data-closed={t.menu}><span aria-hidden="true"></span></summary>
+      <nav aria-label={t.label}>
+        {t.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </details>
+    <a class="btn" href="#book" aria-label={t.book}>{t.bookShort}<span>&nbsp;a consultation</span></a>
+  </div>
+</header>
+
+<style is:global>
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:color .4s}
+header::before{content:"";position:absolute;inset:0;background:var(--hb,transparent);opacity:.82;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,opacity .3s}
+header.clear::before{opacity:0}
+header .in{position:relative;display:flex;align-items:center;gap:30px;height:70px}
+.logo{display:flex;align-items:center;gap:9px;margin-right:auto;font:400 25px var(--f-serif);text-decoration:none;white-space:nowrap}
+.logo svg{width:25px;height:25px;flex:none}
+nav.main{display:flex;gap:28px}nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}nav.main a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap;background:#fff;color:#3B2530}
+
+/* Phone menu. Added for phones, the reference has none. Works without JavaScript. */
+.menu{display:none;position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;background:#fff;color:#3B2530}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span,.menu summary span::before{display:block;width:16px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .3s}
+.menu summary span{position:relative;transform:translateY(-3px)}
+.menu summary span::before{content:"";position:absolute;left:0;top:6px}
+.menu[open] summary span{transform:rotate(45deg)}.menu[open] summary span::before{transform:translateY(-6px) rotate(-90deg)}
+.menu nav{position:absolute;right:0;top:calc(100% + 12px);display:grid;min-width:200px;padding:8px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 20px 50px -20px rgba(40,10,30,.45)}
+.menu nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px}
+.menu nav a:hover{background:#F6E8EB}
+/* Without JavaScript the bar cannot follow the sections, so it stays dark and readable everywhere. */
+.no-js header::before,.no-js header.clear::before{background:rgba(27,18,24,.72);opacity:1}
+@media(max-width:900px){nav.main{display:none}.menu{display:block}header .in{gap:12px}}
+@media(max-width:480px){header .btn span{display:none}.logo{font-size:22px}header .in{gap:10px}}
+</style>
