@@ -21,7 +21,9 @@ const last = (d: string) => `${d}/119.webp`;
       {t.stages.map((s, i) => <button type="button" data-stage={i} aria-label={`${t.goTo} ${i + 1}: ${s.title}`} aria-current={i === 0 ? 'step' : undefined}>{i + 1}</button>)}
     </div>
     <div id="deg" aria-hidden="true"><i></i>{[0, 1, 2, 3, 4, 5, 6].map((i) => <span style={`top:${(1 - i / 6) * 100}%`}>{i * 60}°</span>)}</div>
-    <div id="cards">
+    <!-- Screen readers get all six stages at once; the cards below change with the scroll. -->
+    <ol class="sr">{t.stages.map((s) => <li>{s.title}. {s.text}</li>)}</ol>
+    <div id="cards" aria-hidden="true">
       {t.stages.map((s, i) => <div class:list={{ on: i === 0 }}><h3>{s.title}</h3><p>{s.text}</p></div>)}
     </div>
   </div>
