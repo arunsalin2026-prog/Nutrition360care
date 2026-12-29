@@ -1,0 +1,121 @@
+{
+  "note": "Made by tools/make-assets.mjs. Do not edit.",
+  "fonts": {
+    "leagueGothic": "/media/fonts/league-gothic.56b538140d.woff2",
+    "instrumentSerif": "/media/fonts/instrument-serif.9eb87ded67.woff2",
+    "manrope": "/media/fonts/manrope.9e1c23d74c.woff2"
+  },
+  "bowls": {
+    "big-0": [
+      {
+        "w": 400,
+        "src": "/media/bowls/big-0-400.3fb1773190.webp"
+      },
+      {
+        "w": 668,
+        "src": "/media/bowls/big-0-668.3fb1773190.webp"
+      }
+    ],
+    "big-1": [
+      {
+        "w": 400,
+        "src": "/media/bowls/big-1-400.3fb1773190.webp"
+      },
+      {
+        "w": 668,
+        "src": "/media/bowls/big-1-668.3fb1773190.webp"
+      }
+    ],
+    "big-2": [
+      {
+        "w": 400,
+        "src": "/media/bowls/big-2-400.3fb1773190.webp"
+      },
+      {
+        "w": 668,
+        "src": "/media/bowls/big-2-668.3fb1773190.webp"
+      }
+    ],
+    "small-0": [
+      {
+        "w": 400,
+        "src": "/media/bowls/small-0-400.3fb1773190.webp"
+      },
+      {
+        "w": 668,
+        "src": "/media/bowls/small-0-668.3fb1773190.webp"
+      }
+    ],
+    "small-1": [
+      {
+        "w": 400,
+        "src": "/media/bowls/small-1-400.3fb1773190.webp"
+      },
+      {
+        "w": 668,
+        "src": "/media/bowls/small-1-668.3fb1773190.webp"
+      }
+    ],
+    "small-2": [
+      {
+        "w": 400,
+        "src": "/media/bowls/small-2-400.3fb1773190.webp"
+      },
+      {
+        "w": 668,
+        "src": "/media/bowls/small-2-668.3fb1773190.webp"
+      }
+    ]
+  },
+  "jar": {
+    "desktop": {
+      "dir": "/media/jar-d.8c68b97619",
+      "count": 120,
+      "width": 1904,
+      "height": 1080,
+      "x0": 0,
+      "share": 1
+    },
+    "phone": {
+      "dir": "/media/jar-p.8c68b97619",
+      "count": 120,
+      "width": 952,
+      "height": 900,
+      "x0": 0.1945,
+      "share": 0.6
+    }
+  },
+  "forest": {
+    "desktop": {
+      "dir": "/media/forest-d.cb102800e1",
+      "count": 49,
+      "width": 2400,
+      "height": 1357,
+      "x0": 0,
+      "share": 1
+    },
+    "phone": {
+      "dir": "/media/forest-p.cb102800e1",
+      "count": 49,
+      "width": 1020,
+      "height": 961,
+      "x0": 0.20500000000000002,
+      "share": 0.6
+    }
+  },
+  "jungle": {
+    "desktop": {
+      "video": "/media/greenhouse/jungle-d.7efff223a9.mp4",
+      "poster": "/media/greenhouse/jungle-d.7efff223a9.webp"
+    },
+    "phone": {
+      "video": "/media/greenhouse/jungle-p.7efff223a9.mp4",
+      "poster": "/media/greenhouse/jungle-p.7efff223a9.webp"
+    }
+  },
+  "beams": "/media/beams.4a562d6e61.webp",
+  "bowlSize": {
+    "width": 668,
+    "height": 653
+  }
+}
