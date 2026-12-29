@@ -10,7 +10,7 @@ const HB: Record<string, [string, string, boolean?]> = {
   wall: ['#EAD0D4', '#3B2530'],
   berry: ['#BC4A70', '#fff'],
   peach: ['#E8A07A', '#43200F'],
-  violet: ['#8369B6', '#fff'],
+  violet: ['#7C64AD', '#fff'],
   mist: ['#EAF3F0', '#15332F'],
   night: ['#05080A', '#fff'],
 };

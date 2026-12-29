@@ -2,7 +2,7 @@
 :root {
   --berry: #BC4A70;
   --peach: #E8A07A;
-  --violet: #8369B6;
+  --violet: #7C64AD; /* was #8369B6, darkened 5% so white text passes 4.5:1 over the hero glow */
   --on-peach: #43200F;
 
   --wall: #EAD0D4;
