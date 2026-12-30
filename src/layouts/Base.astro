@@ -2,7 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import assets from '../generated/assets.json';
-import { site } from '../config/site';
+import { site, hasPlaceholders } from '../config/site';
 import { en } from '../content/en';
 
 interface Props {
@@ -28,6 +28,7 @@ const canonical = site.domain ? new URL(Astro.url.pathname, site.domain).href : 
   <title>{title}</title>
   <meta name="description" content={description}>
   {canonical && <link rel="canonical" href={canonical}>}
+  {hasPlaceholders() && <meta name="robots" content="noindex">}
   <meta name="theme-color" content="#BC4A70">
   <script is:inline>
     // "js" turns on the motion styles. "intro" hides the first bowls and words until the hero script

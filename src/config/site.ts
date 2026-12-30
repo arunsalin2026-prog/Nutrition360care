@@ -51,16 +51,18 @@ export interface SiteDetails {
 export const site: SiteDetails = {
   name: 'Nutrition 360 Care',
   tagline: 'Good nutrition, healthier tomorrow.',
-  phone: null,
-  whatsapp: null,
-  email: null,
+  // PLACEHOLDERS (owner's request, 30 Dec 2026): replace with the real details. While any of
+  // these contains "XXXX", every page gets a noindex tag (see hasPlaceholders below).
+  phone: '+91 XXXXXXXXXX',
+  whatsapp: '+91 XXXXXXXXXX',
+  email: 'XXXXX',
   address: null,
   mapUrl: null,
   hours: null,
   instagram: null,
   facebook: null,
   youtube: null,
-  domain: null,
+  domain: 'https://www.nutrition360care.in',
   logo: null,
   dietitian: {
     show: false, // hidden for now, owner's request (30 Dec 2026)
@@ -85,6 +87,14 @@ export function missingRequired(s: SiteDetails = site): string[] {
     if (!s.dietitian.registration) missing.push('dietitian.registration');
   }
   return missing;
+}
+
+/**
+ * True while phone, WhatsApp or email still holds a placeholder ("XXXX"). The layout then tells
+ * search engines not to list the site. Goes away by itself once the real details are in.
+ */
+export function hasPlaceholders(s: SiteDetails = site): boolean {
+  return [s.phone, s.whatsapp, s.email, s.domain].some((v) => !!v && /XXXX/i.test(v));
 }
 
 /** True for the real public build. Local builds and preview links are not strict. */
