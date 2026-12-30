@@ -24,13 +24,6 @@ The shape of the text is in `src/content/types.ts`. A Malayalam version can be a
 
 ## Add the missing business details
 
-> **Placeholders right now (30 Dec 2026):** `phone`, `whatsapp` and `email` in `src/config/site.ts`
-> hold placeholders (`+91 XXXXXXXXXX`, `XXXXX`) so the site could be deployed. While any of them
-> contains "XXXX", every page has `<meta name="robots" content="noindex">`, so search engines do not
-> list the site. Replace them with the real details and the tag goes away by itself.
-> Until then the Call and WhatsApp buttons and the footer email do not work, and booking emails
-> cannot be delivered (the visitor is told "not sent").
-
 All details are in **`src/config/site.ts`**. Each one starts as `null`.
 
 | Value | Needed for launch? | What happens while it is `null` |

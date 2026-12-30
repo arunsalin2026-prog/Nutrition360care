@@ -51,11 +51,9 @@ export interface SiteDetails {
 export const site: SiteDetails = {
   name: 'Nutrition 360 Care',
   tagline: 'Good nutrition, healthier tomorrow.',
-  // PLACEHOLDERS (owner's request, 30 Dec 2026): replace with the real details. While any of
-  // these contains "XXXX", every page gets a noindex tag (see hasPlaceholders below).
-  phone: '+91 XXXXXXXXXX',
-  whatsapp: '+91 XXXXXXXXXX',
-  email: 'XXXXX',
+  phone: '+91 73065 95063',
+  whatsapp: '+91 73065 95063',
+  email: 'info@nutrition360care.in',
   address: null,
   mapUrl: null,
   hours: null,
