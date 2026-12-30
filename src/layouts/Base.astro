@@ -19,6 +19,8 @@ const fontCss = `
 @font-face{font-family:"Instrument Serif";src:url(${assets.fonts.instrumentSerif}) format("woff2");font-display:swap}
 @font-face{font-family:Manrope;src:url(${assets.fonts.manrope}) format("woff2");font-weight:200 800;font-display:swap}`;
 const canonical = site.domain ? new URL(Astro.url.pathname, site.domain).href : null;
+// Link previews need a full address, so the image is only named once the domain is known.
+const ogImage = site.domain ? new URL('/brand/og.png', site.domain).href : null;
 ---
 <!doctype html>
 <html lang={t.lang} class="no-js">
@@ -28,6 +30,19 @@ const canonical = site.domain ? new URL(Astro.url.pathname, site.domain).href : 
   <title>{title}</title>
   <meta name="description" content={description}>
   {canonical && <link rel="canonical" href={canonical}>}
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  {canonical && <meta property="og:url" content={canonical}>}
+  {ogImage && <meta property="og:image" content={ogImage}>}
+  {ogImage && <meta property="og:image:width" content="1200">}
+  {ogImage && <meta property="og:image:height" content="630">}
+  {ogImage && <meta property="og:image:alt" content={site.name}>}
+  <meta name="twitter:card" content="summary_large_image">
   {hasPlaceholders() && <meta name="robots" content="noindex">}
   <meta name="theme-color" content="#BC4A70">
   <script is:inline>

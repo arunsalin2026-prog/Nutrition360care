@@ -36,7 +36,7 @@ All details are in **`src/config/site.ts`**. Each one starts as `null`.
 | `dietitian.experience`, `.photo` | no | Preview: "To be added". Public site: hidden. |
 | `address`, `mapUrl`, `hours` | no | Hidden on the public site. |
 | `instagram`, `facebook`, `youtube` | no | Hidden on the public site. |
-| `logo` | no | The leaf mark and the name are used. |
+| `logo` | no | Set to `/brand/logo.webp`, the gold logo. The files in `public/brand/` (top bar, footer, tab icon, home screen icon, link preview) are made by `node tools/make-logo.mjs` from `brand/logo-gold-source.png`. While `null`, the leaf mark and the name are used. |
 
 - On a preview, a missing value shows **"To be added"**.
 - `npm run build:production`, and any Vercel **production** deploy, **stops with a list** of the required values still missing.

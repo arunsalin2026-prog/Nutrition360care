@@ -61,7 +61,7 @@ export const site: SiteDetails = {
   facebook: null,
   youtube: null,
   domain: 'https://www.nutrition360care.in',
-  logo: null,
+  logo: '/brand/logo.webp', // made by tools/make-logo.mjs from brand/logo-gold-source.png
   dietitian: {
     show: false, // hidden for now, owner's request (30 Dec 2026)
     name: null,

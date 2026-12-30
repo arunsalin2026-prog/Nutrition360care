@@ -1,13 +1,15 @@
 ---
 import { en } from '../content/en';
+import { site } from '../config/site';
 const t = en.nav;
 ---
 <a class="skip" href="#main">Skip to content</a>
 <header id="hd" class="clear">
   <div class="in">
     <a class="logo" href="#top" aria-label={t.home}>
-      <svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M11.8 24V13h2.4v11z"/><path d="M13 14C13 7 8 4 2 4c0 7 4 10 11 10Z"/><path d="M13 11c0-6 4-9 11-9 0 7-5 9-11 9Z" opacity=".75"/></svg>
-      <span>Nutrition 360 Care</span>
+      {site.logo
+        ? <img src={site.logo} alt={site.name} width="193" height="96">
+        : <><svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M11.8 24V13h2.4v11z"/><path d="M13 14C13 7 8 4 2 4c0 7 4 10 11 10Z"/><path d="M13 11c0-6 4-9 11-9 0 7-5 9-11 9Z" opacity=".75"/></svg><span>{site.name}</span></>}
     </a>
     <nav class="main" aria-label={t.label}>
       {t.links.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -33,6 +35,10 @@ header .in>*{pointer-events:auto}
 header.clear .logo::before,header.clear nav.main a::before{opacity:0;box-shadow:none}
 .logo{display:flex;align-items:center;gap:9px;margin-right:auto;padding:6px 18px 6px 12px;margin-left:-12px;font:400 25px var(--f-serif);white-space:nowrap}
 .logo svg{width:25px;height:25px;flex:none}
+.logo img{display:block;height:48px;width:auto}
+/* The gold logo only reads on dark, so its pill stays dark on every section, also over the hero. */
+.logo:has(img){padding:4px 16px;margin-left:-16px}
+header .logo:has(img)::before,header.clear .logo:has(img)::before{background:#05080A;opacity:.78;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
 nav.main{display:flex;gap:8px}nav.main a{font-weight:600;font-size:15px;padding:10px 16px}
 nav.main a:hover::before{opacity:1}
 header.clear nav.main a:hover::before{background:rgba(255,255,255,.18);opacity:1}
@@ -52,5 +58,5 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap;bac
 /* Without JavaScript the pills cannot follow the sections, so it stays dark and readable everywhere. */
 .no-js header .logo::before,.no-js header nav.main a::before{background:rgba(27,18,24,.72);opacity:1}
 @media(max-width:900px){nav.main{display:none}.menu{display:block}header .in{gap:12px}}
-@media(max-width:480px){header .btn span{display:none}.logo{font-size:22px;padding:6px 14px 6px 10px;margin-left:-10px}header .in{gap:10px}}
+@media(max-width:480px){header .btn span{display:none}.logo{font-size:22px;padding:6px 14px 6px 10px;margin-left:-10px}.logo:has(img){padding:4px 12px;margin-left:-12px}.logo img{height:42px}header .in{gap:10px}}
 </style>

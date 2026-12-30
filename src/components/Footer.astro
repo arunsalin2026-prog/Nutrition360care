@@ -27,7 +27,7 @@ const socialNote = !dev || !missingSocial.length ? '' :
   missingSocial.length === 3 ? t.followMissing : `${list(missingSocial)} ${missingSocial.length > 1 ? 'links' : 'link'} to be added.`;
 ---
 <footer>
-  <div><b>{site.name}</b>{t.brandLine}</div>
+  <div>{site.logo ? <img class="fl" src="/brand/logo-full.webp" alt={site.name} width="260" height="150" loading="lazy"> : <b>{site.name}</b>}{t.brandLine}</div>
   {(contact.length > 0 || contactNote) && (
     <div><b>{t.contact}</b>
       {contact.map((c) => <span class="ln">{c.label && <>{c.label}: </>}{c.href ? <a href={c.href}>{c.text}</a> : c.text}</span>)}
@@ -46,6 +46,7 @@ const socialNote = !dev || !missingSocial.length ? '' :
 <style is:global>
 .night footer{background:rgba(3,7,14,.88);box-shadow:0 0 0 100vmax rgba(3,7,14,.88);clip-path:inset(0 -100vmax);padding-block:40px 48px}
 footer{position:relative;margin-top:90px;padding-top:34px;border-top:1px solid rgba(150,180,240,.25);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:28px;font-size:15px;color:var(--night-soft)}footer b{display:block;color:#fff;margin-bottom:4px}footer .wd{grid-column:1/-1}
+footer .fl{display:block;width:220px;height:auto;margin-bottom:14px}
 footer .ln{display:block}footer a{text-underline-offset:4px;display:inline-block;padding-block:6px}
 @media(max-width:820px){footer{grid-template-columns:minmax(0,1fr)}}
 </style>
