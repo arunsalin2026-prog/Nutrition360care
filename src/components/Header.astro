@@ -23,13 +23,19 @@ const t = en.nav;
 </header>
 
 <style is:global>
-header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:color .4s}
-header::before{content:"";position:absolute;inset:0;background:var(--hb,transparent);opacity:.82;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,opacity .3s}
-header.clear::before{opacity:0}
+/* No full-width bar: only the logo and the links get a rounded, blurred pill in the colour of the
+   section under them, so the gaps between them show the page (the jar scale, for example). */
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:color .4s;pointer-events:none}
 header .in{position:relative;display:flex;align-items:center;gap:30px;height:70px}
-.logo{display:flex;align-items:center;gap:9px;margin-right:auto;font:400 25px var(--f-serif);text-decoration:none;white-space:nowrap}
+header .in>*{pointer-events:auto}
+.logo,nav.main a{position:relative;isolation:isolate;border-radius:999px;text-decoration:none}
+.logo::before,nav.main a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--hb,transparent);opacity:.82;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px -12px rgba(40,10,30,.35);transition:background .4s,opacity .3s}
+header.clear .logo::before,header.clear nav.main a::before{opacity:0;box-shadow:none}
+.logo{display:flex;align-items:center;gap:9px;margin-right:auto;padding:6px 18px 6px 12px;margin-left:-12px;font:400 25px var(--f-serif);white-space:nowrap}
 .logo svg{width:25px;height:25px;flex:none}
-nav.main{display:flex;gap:28px}nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}nav.main a:hover{text-decoration:underline;text-underline-offset:6px}
+nav.main{display:flex;gap:8px}nav.main a{font-weight:600;font-size:15px;padding:10px 16px}
+nav.main a:hover::before{opacity:1}
+header.clear nav.main a:hover::before{background:rgba(255,255,255,.18);opacity:1}
 header .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap;background:#fff;color:#3B2530}
 
 /* Phone menu. Added for phones, the reference has none. Works without JavaScript. */
@@ -43,8 +49,8 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap;bac
 .menu nav{position:absolute;right:0;top:calc(100% + 12px);display:grid;min-width:200px;padding:8px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 20px 50px -20px rgba(40,10,30,.45)}
 .menu nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px}
 .menu nav a:hover{background:#F6E8EB}
-/* Without JavaScript the bar cannot follow the sections, so it stays dark and readable everywhere. */
-.no-js header::before,.no-js header.clear::before{background:rgba(27,18,24,.72);opacity:1}
+/* Without JavaScript the pills cannot follow the sections, so it stays dark and readable everywhere. */
+.no-js header .logo::before,.no-js header nav.main a::before{background:rgba(27,18,24,.72);opacity:1}
 @media(max-width:900px){nav.main{display:none}.menu{display:block}header .in{gap:12px}}
-@media(max-width:480px){header .btn span{display:none}.logo{font-size:22px}header .in{gap:10px}}
+@media(max-width:480px){header .btn span{display:none}.logo{font-size:22px;padding:6px 14px 6px 10px;margin-left:-10px}header .in{gap:10px}}
 </style>

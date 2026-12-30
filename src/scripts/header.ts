@@ -1,5 +1,5 @@
 /**
- * Header: transparent over the hero, then a blurred bar in the colour of the section under it
+ * Header: transparent over the hero, then blurred pills (logo and links) in the colour of the section under them
  * (the HB table of the reference). Also closes the phone menu after a tap or on Escape.
  */
 import { $ } from './util';
