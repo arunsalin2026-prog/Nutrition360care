@@ -31,11 +31,13 @@ export interface SiteDetails {
   /** Optional. Path to the logo file in /public, for example "/logo.svg". */
   logo: string | null;
   dietitian: {
-    /** Required. */
+    /** Show the "Meet your dietitian" card. While false, the card is hidden and its details are not required. */
+    show: boolean;
+    /** Required when shown. */
     name: string | null;
-    /** Required. */
+    /** Required when shown. */
     qualification: string | null;
-    /** Required. Professional registration, as it should appear on the site. */
+    /** Required when shown. Professional registration, as it should appear on the site. */
     registration: string | null;
     /** Optional. */
     experience: string | null;
@@ -61,6 +63,7 @@ export const site: SiteDetails = {
   domain: null,
   logo: null,
   dietitian: {
+    show: false, // hidden for now, owner's request (30 Dec 2026)
     name: null,
     qualification: null,
     registration: null,
@@ -76,9 +79,11 @@ export function missingRequired(s: SiteDetails = site): string[] {
   if (!s.phone && !s.whatsapp) missing.push('phone or whatsapp');
   if (!s.email) missing.push('email');
   if (!s.domain) missing.push('domain');
-  if (!s.dietitian.name) missing.push('dietitian.name');
-  if (!s.dietitian.qualification) missing.push('dietitian.qualification');
-  if (!s.dietitian.registration) missing.push('dietitian.registration');
+  if (s.dietitian.show) {
+    if (!s.dietitian.name) missing.push('dietitian.name');
+    if (!s.dietitian.qualification) missing.push('dietitian.qualification');
+    if (!s.dietitian.registration) missing.push('dietitian.registration');
+  }
   return missing;
 }
 

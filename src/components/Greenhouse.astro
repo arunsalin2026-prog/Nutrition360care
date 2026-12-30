@@ -29,7 +29,7 @@ const bg = `--poster-d:url(${g.desktop.poster});--poster-p:url(${g.phone.poster}
         {t.items.map((q) => <details open={q.open}><summary>{q.q}</summary><p>{q.a}</p></details>)}
       </div>
     </div>
-    <div class="glass dt">
+    {site.dietitian.show && <div class="glass dt">
       {photo
         ? <img class="ph" src={photo} alt={d.photoAlt} loading="lazy">
         : dev && <div class="ph">{d.photoMissing}</div>}
@@ -37,7 +37,7 @@ const bg = `--poster-d:url(${g.desktop.poster});--poster-p:url(${g.phone.poster}
         <h2>{d.heading}</h2>
         <dl>{rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value ?? en.missing}</dd></div>)}</dl>
       </div>
-    </div>
+    </div>}
   </div>
 </section>
 

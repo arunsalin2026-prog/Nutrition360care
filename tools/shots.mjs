@@ -28,7 +28,7 @@ const SHOTS = [
   ['10-services-3', () => top('.b.p2')],
   ['11-plans', () => top('#plans')],
   ['12-greenhouse-questions', () => top('#questions')],
-  ['13-greenhouse-dietitian', () => top('.gh .dt') - 120],
+  ['13-greenhouse-dietitian', () => (document.querySelector('.gh .dt') ? top('.gh .dt') - 120 : top('#questions') + innerHeight)],
   // forest: share of the bloom scene, read from the approved screenshots
   ['14-forest-start', () => top('.bl')],
   ['15-forest-half', () => bloomAt(0.5)],

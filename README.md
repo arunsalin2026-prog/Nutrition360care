@@ -31,7 +31,8 @@ All details are in **`src/config/site.ts`**. Each one starts as `null`.
 | `phone` or `whatsapp` | yes (at least one) | Footer says "to be added". No call bar. |
 | `email` | yes | Footer says "to be added". |
 | `domain` | yes | No canonical link or sitemap. |
-| `dietitian.name`, `.qualification`, `.registration` | yes | Shows "To be added". |
+| `dietitian.show` | no | `false` for now: the "Meet your dietitian" card is hidden and the three details below are not required. |
+| `dietitian.name`, `.qualification`, `.registration` | yes, when shown | Shows "To be added". |
 | `dietitian.experience`, `.photo` | no | Preview: "To be added". Public site: hidden. |
 | `address`, `mapUrl`, `hours` | no | Hidden on the public site. |
 | `instagram`, `facebook`, `youtube` | no | Hidden on the public site. |
